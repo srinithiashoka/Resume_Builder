@@ -9,6 +9,9 @@ import { User } from "@supabase/supabase-js";
 import templateModern from "@/assets/template-modern.jpg";
 import templateClean from "@/assets/template-clean.jpg";
 import templateCorporate from "@/assets/template-corporate.jpg";
+import templateCreative from "@/assets/template-creative.jpg";
+import templateMinimal from "@/assets/template-minimal.jpg";
+import templateExecutive from "@/assets/template-executive.jpg";
 
 const templates = [
   {
@@ -28,6 +31,24 @@ const templates = [
     name: "Corporate",
     description: "Structured business-oriented design for corporate roles",
     image: templateCorporate,
+  },
+  {
+    id: "creative",
+    name: "Creative",
+    description: "Bold and colorful design for creative professionals",
+    image: templateCreative,
+  },
+  {
+    id: "minimal",
+    name: "Minimal",
+    description: "Elegant simplicity with focus on white space",
+    image: templateMinimal,
+  },
+  {
+    id: "executive",
+    name: "Executive",
+    description: "Sophisticated design for senior-level positions",
+    image: templateExecutive,
   },
 ];
 

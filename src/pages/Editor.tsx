@@ -100,8 +100,35 @@ const Editor = () => {
     toast.info("Export functionality coming soon!");
   };
 
-  const handleOptimize = () => {
-    toast.info("AI optimization coming soon!");
+  const handleOptimize = async () => {
+    try {
+      toast.info("Optimizing your resume with AI...");
+      
+      // Optimize summary if exists
+      if (data.summary) {
+        const { data: summaryResult, error: summaryError } = await supabase.functions.invoke(
+          "optimize-resume",
+          { body: { content: data.summary, type: "summary" } }
+        );
+        
+        if (summaryError) throw summaryError;
+        
+        if (summaryResult?.optimizedContent) {
+          setData(prev => ({ ...prev, summary: summaryResult.optimizedContent }));
+        }
+      }
+      
+      toast.success("Resume optimized for ATS!");
+    } catch (error: any) {
+      console.error("Optimization error:", error);
+      if (error?.message?.includes("Rate limit")) {
+        toast.error("Rate limit reached. Please try again later.");
+      } else if (error?.message?.includes("credits")) {
+        toast.error("AI credits exhausted. Please add credits to continue.");
+      } else {
+        toast.error("Failed to optimize resume");
+      }
+    }
   };
 
   const updatePersonal = (field: keyof ResumeData["personal"], value: string) => {
