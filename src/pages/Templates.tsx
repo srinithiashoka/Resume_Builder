@@ -87,10 +87,12 @@ const Templates = () => {
           template_id: templateId,
           title: `New ${templates.find(t => t.id === templateId)?.name} Resume`,
           data: {
-            personal: { name: "", email: "", phone: "", location: "" },
+            personal: { name: "", email: "", phone: "", location: "", linkedin: "" },
             summary: "",
             experience: [],
             education: [],
+            projects: [],
+            certificates: [],
             skills: [],
           },
         })
